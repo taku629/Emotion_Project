@@ -1,65 +1,82 @@
-# Emotion Project – Self-care MVP
+# Human State Change Platform (Prototype)
 
-## Overview
-This project is a **self-care support application prototype** designed for personal use.
-It does **not** aim to estimate, classify, or diagnose emotions.
+## What this is
+This repository demonstrates a **context-adaptive platform** that detects **state changes**
+from visual signals **without diagnosing emotions or judging individuals**.
 
-Instead, the system measures **changes from an individual’s own baseline state**
-using webcam-based facial motion, and gently informs the user when their state
-differs from usual.
+The same core “change detection engine” can be used in different contexts by switching
+the **context adapter** (meaning + UI), for example:
 
-The goal is to help users notice subtle changes in their condition
-*before* they become overwhelming.
+- **Self-care mode**: helps a person notice when their state differs from their usual baseline
+- **Security mode**: highlights unusual situation patterns to prompt human review (not automated judgment)
 
----
-
-## Background
-- People often notice stress or overload only after it becomes severe
-- Some users find it difficult to verbalize or express their internal state
-- Emotion classification systems can cause misunderstanding or psychological burden
-
-To address these issues, this project intentionally avoids emotion prediction and
-focuses only on **relative change**, not interpretation.
+> Key idea: **detect change, not identity; support decisions, not replace them.**
 
 ---
 
-## Key Features
-- No emotion classification or diagnosis
-- Personalized baseline learned per user
-- Simple three-level state display (🟢🟡🔴)
-- Real-time processing using a webcam
-- No video or image data is stored
-- Runs locally on the user’s machine
+## Motivation
+Many systems try to classify emotions or label people. In real-world settings, this can be:
+- unreliable (high individual/cultural variance),
+- ethically risky (misinterpretation, stigma, bias),
+- psychologically burdensome (being “judged” by a system).
+
+This project takes a different approach:
+**we avoid emotion labels and focus on baseline-relative change signals**.
 
 ---
 
-## How It Works (Simplified)
-1. Capture frames from the webcam
-2. Detect the face region using OpenCV
-3. Calculate motion magnitude between consecutive frames
-4. Compare current motion with the user’s baseline state
-5. Display the current state in three levels
+## Core Design
+### 1) Shared Engine (common across modes)
+The platform computes:
+- a **personal baseline** (initial calibration period)
+- a **deviation score** from that baseline (smoothed over time)
+- a **change level** (low / medium / high)
+
+No emotion name, no “suspicious person” label, no diagnosis.
+
+### 2) Context Adapters (mode-specific meaning)
+The same change level is interpreted differently depending on the mode:
+
+- **Self-care mode**
+  - output: 🟢🟡🔴 state indicator for the user
+  - goal: early awareness and gentle self-care decisions
+
+- **Security mode**
+  - output: “unusual state detected” cue for **human review**
+  - goal: highlight *situational change patterns* (not identifying people)
 
 ---
 
-## Intended Use
-- Increase awareness of personal state changes
-- Encourage early self-care actions (rest, pause, breathing, etc.)
-- Reduce self-blame by externalizing “state” instead of “personality”
-
-This application is designed to **support awareness**, not to provide instructions or judgments.
-
----
-
-## Ethical Considerations
-- No emotional or mental state diagnosis
-- No automatic judgment or labeling
-- Not intended for medical or clinical use
-- Not designed for monitoring or evaluating others
-- All processing is local; no data is transmitted externally
+## What this is NOT
+- Not an emotion classifier
+- Not a medical or clinical diagnostic tool
+- Not an automated “suspicious person” detector
+- Not a surveillance product for evaluating individuals
 
 ---
 
-## How to Run
+## Privacy & Ethics
+- Designed for **local processing** (no external transmission by default)
+- Avoids sensitive labeling and identity-based decisions
+- Human-in-the-loop for any security-related interpretation
+- Minimizes stored data; optional logging should store **numeric signals only**
+
+---
+
+## Repository Structure (current)
+- `app.py`  
+  Self-care MVP UI (prototype) using webcam input and baseline-relative change detection.
+- `win_realtime_mediapipe_log.py` / other scripts  
+  Earlier experiment and data-collection utilities.
+- `wsl_plot_labeled.py` and analysis scripts  
+  Visualization and threshold exploration (research/development tooling).
+
+> Note: The platform concept is reflected in the README today.
+> Implementation will be expanded from **Self-care** to **Security mode**
+> in the next development step.
+
+---
+
+## How to Run (Prototype)
 ```bash
 python app.py
